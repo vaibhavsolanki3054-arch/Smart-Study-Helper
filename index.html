@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="Smart Study Helper" content="Test your study and give you result" />
+  <title>Smart Study Helper</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff0000, #00ff00, #0000ff);
+      height: 100vh;
+      position: relative;
+      color: white;
+    }
+
+    .transparent-title {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 5rem;
+      color: rgba(255, 255, 255, 0.1);
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      animation: pulse 3s infinite;
+      z-index: 1;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: translateX(-50%) scale(1);
+      }
+
+      50% {
+        transform: translateX(-50%) scale(1.05);
+      }
+
+      100% {
+        transform: translateX(-50%) scale(1);
+      }
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 40vh;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .subject-btn {
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(45deg, #ff6ec4, #7873f5);
+      color: white;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .subject-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    }
+
+    .background-animation {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .book {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: url('https://cdn-icons-png.flaticon.com/512/29/29302.png') no-repeat center;
+      background-size: contain;
+      animation: fly 10s linear infinite;
+    }
+
+    @keyframes fly {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background-animation"></div>
+  <h1 class="transparent-title">Smart Study Helper</h1>
+  <div class="content">
+    <h1>Select a Subject</h1>
+    <div class="button-container">
+      <a href="physics.html"><button class="subject-btn">Physics</button></a>
+      <a href="chemistry.html"><button class="subject-btn">Chemistry</button></a>
+      <a href="maths.html"><button class="subject-btn">Maths</button></a>
+      <a href="english.html"><button class="subject-btn">English</button></a>
+    </div>
+  </div>
+  <script>
+    const background = document.querySelector('.background-animation');
+
+    function createBook() {
+      const book = document.createElement('div');
+      book.classList.add('book');
+      book.style.left = `${Math.random() * 100}vw`;
+      book.style.animationDuration = `${5 + Math.random() * 5}s`;
+      background.appendChild(book);
+
+      setTimeout(() => {
+        book.remove();
+      }, 10000);
+    }
+
+    setInterval(createBook, 500);
+  </script>
+  <a href="about.html" class="about-button">About</a>
+  <style>
+    .about-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ffffff22;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      backdrop-filter: blur(5px);
+      border: 1px solid #ffffff44;
+      transition: background 0.3s, transform 0.3s;
+      z-index: 10;
+    }
+
+    .about-button:hover {
+      background: #ffffff44;
+      transform: scale(1.05);
+    }
+  </style>
+
+</body>
+
+</html>
